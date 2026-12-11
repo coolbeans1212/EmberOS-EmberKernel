@@ -84,11 +84,21 @@ void terminal_putentryat(char c, uint8_t color, size_t x, size_t y)
 	terminal_buffer[index] = vga_entry(c, color);
 }
 
-static void terminal_newline(void)
+void terminal_scrolltextdown(void) {
+	for (size_t y = 1; y < VGA_HEIGHT; y++) {
+		for (size_t x = 0; x < VGA_WIDTH; x++) {
+			terminal_buffer[VGA_WIDTH * (y-1) + x] = terminal_buffer[VGA_WIDTH * y + x];
+		}
+	}
+	--terminal_row;
+}
+
+void terminal_newline(void)
 {
     terminal_column = 0;
-    if (++terminal_row == VGA_HEIGHT)
-        terminal_row = 0;
+    if (++terminal_row == VGA_HEIGHT) {
+		terminal_scrolltextdown();
+	}
 }
 
 void terminal_putchar(char c) 
