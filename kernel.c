@@ -90,6 +90,9 @@ void terminal_scrolltextdown(void) {
 			terminal_buffer[VGA_WIDTH * (y-1) + x] = terminal_buffer[VGA_WIDTH * y + x];
 		}
 	}
+	for (size_t x = 0; x < VGA_WIDTH; x++) {
+		terminal_buffer[VGA_WIDTH * (terminal_row - 1) + x] = vga_entry(' ', terminal_color);
+	}
 	--terminal_row;
 }
 
@@ -134,7 +137,7 @@ void kernel_main(void)
 
 	/* Newline support is left as an exercise. */
 	while (true) {
-		terminal_writestring("1\n2\n3\n");
+		terminal_writestring("1\n22\n333\n");
 	}
 
 }
