@@ -1,2 +1,4 @@
-*.bin
-*.img
+emberos
+emberos-debug
+*.iso
+*.o
